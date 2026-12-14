@@ -1,0 +1,44 @@
+{% load tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta name="theme-color" content="#f7f8f6">
+    <title>{% block title %}My Library{% endblock %}</title>
+    {% tailwind_css %}
+</head>
+
+<body class="min-h-screen bg-[#f7f8f6] font-sans text-slate-900 antialiased">
+    <div class="mx-auto flex min-h-screen w-full max-w-[1600px]">
+        {% block header %}
+
+        {% include 'sidenav.html' %}
+        <main class="min-w-0 flex-1 px-5 pb-6 pt-[136px] sm:px-8 sm:pb-8 sm:pt-[136px] md:pt-24 lg:px-12 lg:pb-8 lg:pt-[112px]">
+            {% include 'header.html' %}
+        {% endblock %}
+
+            {% if messages %}
+            <div class="mx-auto mb-6 max-w-6xl space-y-2" aria-live="polite">
+                {% for message in messages %}
+                <p class="rounded-xl border px-4 py-3 text-sm {% if message.tags == 'error' %}border-rose-200 bg-rose-50 text-rose-800{% else %}border-emerald-200 bg-emerald-50 text-emerald-900{% endif %}">
+                    {{ message }}
+                </p>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% block content %}
+            <!-- 
+            all dynamic contents
+            WILL GO HERE 
+              -->
+
+            {% endblock %}
+
+        </main>
+
+    </div>
+    
+</body>
+</html>

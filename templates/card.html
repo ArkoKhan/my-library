@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arko's Library</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+            margin: 0;
+        }
+
+        body {
+            width: 100%;
+            min-height: 1013px;
+            padding: 0;
+            background: #fffefa;
+            color: #233b31;
+            font-family: "Segoe UI", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .card {
+            position: relative;
+            display: flex;
+            width: 100%;
+            min-height: 1013px;
+            flex-direction: column;
+            overflow: hidden;
+            border: 0;
+            border-radius: 0;
+            background: #fffefa;
+            box-shadow: none;
+        }
+
+        .card-header {
+            position: relative;
+            min-height: 300px;
+            overflow: hidden;
+            padding: 38px 56px 48px;
+            background: #183b32;
+            color: #fffdf5;
+        }
+
+        .card-header::before,
+        .card-header::after {
+            display: none;
+        }
+
+        .brand,
+        .card-heading {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 44px;
+            height: 44px;
+            place-items: center;
+            color: #d5f073;
+        }
+
+        .brand-mark svg {
+            width: 25px;
+            height: 25px;
+        }
+
+        .brand-name {
+            display: block;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 23px;
+            letter-spacing: 0.01em;
+        }
+
+        .brand-caption {
+            display: block;
+            margin-top: 3px;
+            color: rgba(255, 253, 245, 0.62);
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .card-heading {
+            margin-top: 48px;
+        }
+
+        .eyebrow {
+            color: #d5f073;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+        }
+
+        .card-heading h1 {
+            margin: 9px 0 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 32px;
+            font-weight: 400;
+            letter-spacing: -0.035em;
+            line-height: 1.08;
+        }
+
+        .card-heading p {
+            margin: 9px 0 0;
+            color: rgba(255, 253, 245, 0.68);
+            font-size: 13px;
+            letter-spacing: 0.02em;
+        }
+
+        .card-content {
+            position: relative;
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            padding: 34px 56px 0;
+        }
+
+        .member {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            margin-top: 0;
+        }
+
+        .avatar {
+            display: grid;
+            width: 86px;
+            height: 86px;
+            flex: 0 0 86px;
+            place-items: center;
+            border: 0;
+            border-radius: 0;
+            background: #dfe9d6;
+            color: #315344;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 27px;
+        }
+
+        .member-copy {
+            min-width: 0;
+            padding-top: 0;
+        }
+
+        .member-label {
+            margin: 0 0 5px;
+            color: #637267;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .member-name {
+            overflow-wrap: anywhere;
+            margin: 0;
+            color: #183b32;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .member-handle {
+            overflow-wrap: anywhere;
+            margin: 5px 0 0;
+            color: #647269;
+            font-size: 17px;
+        }
+
+        .divider {
+            height: 1px;
+            margin: 26px 0 22px;
+            border: 0;
+            background: #e9ece5;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px 18px;
+            margin: 0;
+        }
+
+        .detail dt {
+            margin-bottom: 9px;
+            color: #637267;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .detail dd {
+            overflow-wrap: anywhere;
+            margin: 0;
+            color: #294438;
+            font-size: 19px;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .serial-panel {
+            margin-top: 28px;
+            padding: 17px 0 15px;
+            border-top: 1px solid #dfe5da;
+            border-bottom: 1px solid #dfe5da;
+            border-radius: 0;
+            background: transparent;
+        }
+
+        .serial-topline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .serial-label {
+            color: #637267;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #557760;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .status::before {
+            width: 6px;
+            height: 6px;
+            border-radius: 0;
+            background: #7ca56c;
+            content: "";
+        }
+
+        .serial-number {
+            margin-top: 7px;
+            color: #183b32;
+            font-family: "Courier New", monospace;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+
+        .policy-panel {
+            margin-top: 24px;
+            margin-bottom: 20px;
+            padding-top: 17px;
+            border-top: 1px solid #e9ece5;
+        }
+
+        .policy-heading {
+            margin: 0;
+            color: #183b32;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 19px;
+            font-weight: 600;
+        }
+
+        .policy-list {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 10px;
+            margin: 12px 0 0;
+            padding: 0;
+            list-style: none;
+            counter-reset: policy;
+        }
+
+        .policy-list li {
+            display: grid;
+            grid-template-columns: 19px minmax(0, 1fr);
+            gap: 7px;
+            color: #526359;
+            font-size: 12px;
+            line-height: 1.45;
+            counter-increment: policy;
+        }
+
+        .policy-list li::before {
+            display: grid;
+            width: 18px;
+            height: 18px;
+            place-items: center;
+            border-radius: 50%;
+            background: #eef4e8;
+            color: #315344;
+            content: counter(policy);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: auto;
+            margin-right: -56px;
+            margin-left: -56px;
+            padding: 25px 56px;
+            background: #183b32;
+        }
+
+        .footer-note {
+            max-width: 205px;
+            margin: 0;
+            color: rgba(255, 253, 245, 0.78);
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .footer-seal {
+            display: grid;
+            width: 52px;
+            height: 52px;
+            flex: 0 0 52px;
+            place-items: center;
+            color: #d5f073;
+        }
+
+        .footer-seal svg {
+            width: 25px;
+            height: 25px;
+        }
+
+        @media (max-width: 420px) {
+            body {
+                padding: 0;
+            }
+
+            .card {
+                min-height: 100vh;
+            }
+
+            .card-header {
+                padding-right: 26px;
+                padding-left: 26px;
+            }
+
+            .card-content {
+                padding-right: 26px;
+                padding-left: 26px;
+            }
+
+            .card-footer {
+                margin-right: -26px;
+                margin-left: -26px;
+                padding-right: 26px;
+                padding-left: 26px;
+            }
+        }
+
+        @media (max-height: 950px) {
+            .card {
+                min-height: 100vh;
+            }
+
+            .card-heading {
+                margin-top: 38px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="card" aria-label="Arko's Library membership card">
+        <header class="card-header">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25c-4.1-2.12-6.15-5.02-6.15-8.7A6.15 6.15 0 0 1 12 5.4a6.15 6.15 0 0 1 6.15 6.15c0 3.68-2.05 6.58-6.15 8.7Z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19.7V9.2"/>
+                    </svg>
+                </span>
+                <span>
+                    <span class="brand-name">Arko's Library</span>
+                    <span class="brand-caption">Library membership</span>
+                </span>
+            </div>
+
+            <div class="card-heading">
+                <div class="eyebrow">Member identification</div>
+                <h1>Membership card</h1>
+                <p>Official library member credential</p>
+            </div>
+        </header>
+
+        <section class="card-content" aria-label="Member details">
+            <div class="member">
+                <div class="avatar" aria-hidden="true">
+                    {% if firstName or lastName %}{{ firstName|first|upper }}{{ lastName|first|upper }}{% else %}LM{% endif %}
+                </div>
+                <div class="member-copy">
+                    <p class="member-label">Cardholder</p>
+                    <h2 class="member-name">
+                        {% if firstName or lastName %}{{ firstName }} {{ lastName }}{% else %}Library Member{% endif %}
+                    </h2>
+                    <p class="member-handle">@{{ username|default:"member" }}</p>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <dl class="details">
+                <div class="detail">
+                    <dt>Member username</dt>
+                    <dd>{{ username|default:"—" }}</dd>
+                </div>
+                <div class="detail">
+                    <dt>Contact number</dt>
+                    <dd>{{ phone|default:"—" }}</dd>
+                </div>
+                <div class="detail">
+                    <dt>Email address</dt>
+                    <dd>{{ email|default:"—" }}</dd>
+                </div>
+            </dl>
+
+            <div class="serial-panel">
+                <div class="serial-topline">
+                    <span class="serial-label">Membership number</span>
+                    <span class="status">Active member</span>
+                </div>
+                <div class="serial-number">{{ serial|default:"—" }}</div>
+            </div>
+
+            <section class="policy-panel" aria-labelledby="policy-heading">
+                <h2 class="policy-heading" id="policy-heading">Library policy</h2>
+                <ol class="policy-list">
+                    <li><span>Each book may be borrowed for a maximum of <strong>14 days</strong>.</span></li>
+                    <li><span>Late returns incur a fee of <strong>৳2.50 per book, per day</strong> after the due date.</span></li>
+                    <li><span>Members may borrow a maximum of <strong>3 books at a time</strong>.</span></li>
+                    <li><span>A monthly membership fee of <strong>৳20</strong> applies.</span></li>
+                    <li><span>Members are responsible for any lost or damaged books.</span></li>
+                    <li><span>Library cards are non-transferable and for personal use only.</span></li>
+                </ol>
+            </section>
+
+            <footer class="card-footer">
+                <p class="footer-note">Present this card when borrowing or returning library materials.</p>
+                <span class="footer-seal" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5v-16Z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 18.5A2.5 2.5 0 0 1 7.5 16H19M9 7h6M9 10h6"/>
+                    </svg>
+                </span>
+            </footer>
+        </section>
+    </main>
+</body>
+</html>

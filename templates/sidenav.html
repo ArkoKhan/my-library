@@ -1,0 +1,68 @@
+<aside class="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto bg-[#183b32] px-6 py-8 text-white lg:flex">
+
+    <a href="{% url 'home' %}" class="mb-12 flex items-center gap-3" aria-label="Leaf & Letter home">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#d5f073] text-[#183b32]">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25c-4.1-2.12-6.15-5.02-6.15-8.7A6.15 6.15 0 0 1 12 5.4a6.15 6.15 0 0 1 6.15 6.15c0 3.68-2.05 6.58-6.15 8.7Z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19.7V9.2m0 5.2c-1.6-1.4-3-1.9-4.15-1.7m4.15-.9c1.35-1.35 2.7-1.9 4.05-1.8"/>
+            </svg>
+        </span>
+        <span>
+            <span class="block text-lg font-semibold tracking-tight">My Library</span>
+            <span class="block text-xs text-emerald-100/70">MY LITTLE HEAVEN</span>
+        </span>
+    </a>
+
+    <p class="mb-3 px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-100/50">Workspace</p>
+    <div class="space-y-1">
+        <a href="{% url 'home' %}" aria-current="page" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-emerald-50/75 transition hover:bg-white/10 hover:text-white">
+            <svg class="h-5 w-5 text-[#d5f073]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 10.5 12 3.75l8.25 6.75v9a.75.75 0 0 1-.75.75h-15a.75.75 0 0 1-.75-.75v-9Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 20.25v-6h6v6"/></svg>
+            Overview
+            <span class="ml-auto h-1.5 w-1.5 rounded-full bg-[#d5f073]"></span>
+        </a>
+    </div>
+
+    <p class="mb-3 mt-5 px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-100/50">My Books</p>
+    <nav class="space-y-1" aria-label="Main navigation">
+          <a href="{% url 'show_bookshelf' %}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-emerald-50/75 transition hover:bg-white/10 hover:text-white">
+            Bookshelf
+        </a>
+        
+        <a href="{% url 'showBooks' 'All Books' %}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-emerald-50/75 transition hover:bg-white/10 hover:text-white">
+            All Books
+        </a>
+        <a href="{% url 'showBooks' 'Novel' %}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-emerald-50/75 transition hover:bg-white/10 hover:text-white">
+            Novel
+        </a>
+        <a href="{% url 'showBooks' 'Stories' %}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-emerald-50/75 transition hover:bg-white/10 hover:text-white">
+            Stories 
+        </a>
+        <a href="{% url 'showBooks' 'Short Stories' %}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-emerald-50/75 transition hover:bg-white/10 hover:text-white">
+            Short Stories 
+        </a>
+        <a href="{% url 'showBooks' 'Essays' %}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-emerald-50/75 transition hover:bg-white/10 hover:text-white">
+            Essays 
+        </a>
+        <a href="{% url 'showBooks' 'Others' %}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-emerald-50/75 transition hover:bg-white/10 hover:text-white">
+            Others 
+        </a>
+    </nav>
+
+    {% if user.is_superuser %}
+    <p class="mb-3 mt-10 px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-100/50">Users</p>
+    <nav class="space-y-1" aria-label="Your shelves">
+        <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-emerald-50/75 transition hover:bg-white/10 hover:text-white"><span class="h-2 w-2 rounded-full bg-[#d5f073]"></span>Admin</a>
+        <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-emerald-50/75 transition hover:bg-white/10 hover:text-white"><span class="h-2 w-2 rounded-full bg-[#9bb7e8]"></span>Members</a>
+        
+    </nav>
+    {% else %}
+    <p class="mb-3 mt-10 px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-100/50">Your Activity</p>
+    <nav class="space-y-1" aria-label="Your shelves">
+        <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-emerald-50/75 transition hover:bg-white/10 hover:text-white"><span class="h-2 w-2 rounded-full bg-[#d5f073]"></span>Currently Borrowed</a>
+        <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-emerald-50/75 transition hover:bg-white/10 hover:text-white"><span class="h-2 w-2 rounded-full bg-[#9bb7e8]"></span>Finished</a>
+    </nav>
+    {% endif %}
+
+
+    
+</aside>

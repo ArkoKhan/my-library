@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block title %}Account details | My Library{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-5xl">
+    <header class="mb-8">
+        <p class="mb-2 text-sm font-semibold uppercase tracking-[0.16em] text-emerald-800">Your profile</p>
+        <h1 class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Account details</h1>
+        <p class="mt-2 text-sm text-slate-500">Your library account and reading activity at a glance.</p>
+    </header>
+
+    <section class="mb-8 overflow-hidden rounded-3xl bg-[#183b32] p-6 text-white shadow-sm sm:p-8" aria-label="Profile information">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-center">
+            <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#d5f073] text-2xl font-bold text-[#183b32]" aria-hidden="true">
+                {{ user.first_name|default:user.username|first|upper }}
+            </div>
+            <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-3">
+                    <h2 class="break-words text-2xl font-semibold tracking-tight">
+                        {{ user.get_full_name|default:user.username }}
+                    </h2>
+                    {% if user.is_superuser %}
+                    <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-[#d5f073]">Administrator</span>
+                    {% else %}
+                    <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-emerald-100">Library member</span>
+                    {% endif %}
+                </div>
+                <p class="mt-1 text-sm text-emerald-50/70">@{{ user.username }}</p>
+            </div>
+
+            <a href="{% url 'change_password' %}" class="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/30 sm:w-auto">
+                Change password
+            </a>
+
+        </div>
+
+        {% if not user.is_superuser %}
+        <div class="mt-6 grid gap-3 border-t border-white/10 pt-5 sm:grid-cols-2">
+            <div class="rounded-xl bg-white/5 px-4 py-3">
+                <p class="text-xs font-medium uppercase tracking-wider text-emerald-100/60">Member serial</p>
+                <p class="mt-1 text-base font-semibold">{{ customer.userSerial }}</p>
+            </div>
+            <div class="rounded-xl bg-white/5 px-4 py-3">
+                <p class="text-xs font-medium uppercase tracking-wider text-emerald-100/60">Phone</p>
+                <p class="mt-1 text-base font-semibold">{{ customer.phone }}</p>
+            </div>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-3">
+            <a href="{% url 'library_card' %}" class="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#d5f073] px-5 py-2.5 text-sm font-semibold text-[#183b32] transition hover:bg-lime-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/30">
+                Generate library card
+            </a>
+        </div>
+        {% endif %}
+    </section>
+
+    {% if user.is_superuser %}
+    <section aria-labelledby="collection-stats-heading">
+        <div class="mb-4">
+            <h2 id="collection-stats-heading" class="text-xl font-semibold tracking-tight text-slate-950">Library collection</h2>
+            <p class="mt-1 text-sm text-slate-500">Book totals by category.</p>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">All books</p>
+                <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-950">{{ books_count }}</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">Novels</p>
+                <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-950">{{ novels_count }}</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">Short stories</p>
+                <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-950">{{ short_stories_count }}</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">Stories</p>
+                <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-950">{{ stories_count }}</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">Essays</p>
+                <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-950">{{ essays_count }}</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">Others</p>
+                <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-950">{{ others_count }}</p>
+            </article>
+        </div>
+    </section>
+    {% else %}
+    <section aria-labelledby="reading-stats-heading">
+        <div class="mb-4">
+            <h2 id="reading-stats-heading" class="text-xl font-semibold tracking-tight text-slate-950">Your reading activity</h2>
+            <p class="mt-1 text-sm text-slate-500">Your current and completed loans.</p>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+            <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">Currently borrowed</p>
+                <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-950">{{ customer_status.borrowed }}</p>
+                <p class="mt-1 text-xs text-slate-400">Books checked out now</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">Returned</p>
+                <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-950">{{ customer_status.returned }}</p>
+                <p class="mt-1 text-xs text-slate-400">Books returned to the library</p>
+            </article>
+        </div>
+    </section>
+    {% endif %}
+</section>
+{% endblock %}

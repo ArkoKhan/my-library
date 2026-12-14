@@ -1,0 +1,134 @@
+{% load tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f8f5">
+    <title>Sign in | My Library</title>
+    {% tailwind_css %}
+</head>
+<body class="min-h-screen bg-[#f8f8f5] font-sans text-slate-900 antialiased">
+    <main class="grid min-h-screen lg:grid-cols-2">
+        <section class="relative hidden overflow-hidden bg-[#183d35] px-12 py-10 text-white lg:flex lg:flex-col lg:justify-between xl:px-20">
+            <div class="absolute -right-32 -top-32 h-96 w-96 rounded-full border border-white/10"></div>
+            <div class="absolute -right-16 -top-16 h-64 w-64 rounded-full border border-white/10"></div>
+
+            <a href="{% url 'home' %}" class="relative inline-flex w-fit items-center gap-3 text-lg font-semibold tracking-tight">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#d8e6d4] text-[#183d35]" aria-hidden="true">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v14m0-14C9.5 4.7 6.7 4 3.5 4v14c3.2 0 6 .7 8.5 3m0-14c2.5-2.3 5.3-3 8.5-3v14c-3.2 0-6 .7-8.5 3"/>
+                    </svg>
+                </span>
+                My Library
+            </a>
+
+            <div class="relative max-w-xl py-16">
+                <p class="mb-5 text-sm font-medium uppercase tracking-[0.2em] text-[#c5d8c2]">A world between the covers</p>
+                <h1 class="text-5xl font-semibold leading-[1.12] tracking-tight xl:text-6xl">
+                    Make room for a new chapter.
+                </h1>
+                <p class="mt-6 max-w-md text-lg leading-8 text-white/70">
+                    Your reading list, borrowed books, and favorite stories are all waiting for you.
+                </p>
+
+                <div class="mt-12 flex items-center gap-4 border-t border-white/15 pt-6">
+                    <div class="flex -space-x-2" aria-hidden="true">
+                        <span class="h-9 w-9 rounded-full border-2 border-[#183d35] bg-[#d7a982]"></span>
+                        <span class="h-9 w-9 rounded-full border-2 border-[#183d35] bg-[#e6c6a9]"></span>
+                        <span class="h-9 w-9 rounded-full border-2 border-[#183d35] bg-[#a9bda4]"></span>
+                    </div>
+                    <p class="text-sm text-white/70">A little more wonder, one page at a time.</p>
+                </div>
+            </div>
+
+            <p class="relative text-sm text-white/50">Find your next favorite in the stacks.</p>
+        </section>
+
+        <section class="flex min-h-screen items-center justify-center px-6 py-12 sm:px-10 lg:px-12">
+            <div class="w-full max-w-md">
+                <a href="{% url 'home' %}" class="mb-12 inline-flex items-center gap-2 text-sm font-semibold text-[#183d35] lg:hidden">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v14m0-14C9.5 4.7 6.7 4 3.5 4v14c3.2 0 6 .7 8.5 3m0-14c2.5-2.3 5.3-3 8.5-3v14c-3.2 0-6 .7-8.5 3"/>
+                    </svg>
+                    My Library
+                </a>
+
+                <div class="mb-9">
+                    <p class="text-sm font-semibold uppercase tracking-[0.16em] text-[#64806e]">Good to have you back</p>
+                    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">Sign in to your account</h2>
+                    <p class="mt-3 text-slate-500">Enter your details below to continue your reading journey.</p>
+                </div>
+
+                {% if messages %}
+                    <div class="mb-6 space-y-2">
+                        {% for message in messages %}
+                            <p role="alert" class="rounded-xl border px-4 py-3 text-sm {% if message.tags == 'error' %}border-red-200 bg-red-50 text-red-700{% else %}border-[#d7e4d4] bg-[#f0f5ee] text-[#315d42]{% endif %}">
+                                {{ message }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <form method="POST" class="space-y-5">
+                    {% csrf_token %}
+                    {% if next %}
+                        <input type="hidden" name="next" value="{{ next }}">
+                    {% endif %}
+
+                    {% if form.non_field_errors %}
+                        <div role="alert" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div>
+                        <label for="id_username" class="mb-2 block text-sm font-medium text-slate-700">Email or username</label>
+                        <input
+                            id="id_username"
+                            name="username"
+                            type="text"
+                            autocomplete="username"
+                            required
+                            value="{{ form.username.value|default:'' }}"
+                            placeholder="Enter your email or username"
+                            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#527764] focus:ring-4 focus:ring-[#527764]/10"
+                        >
+                        {% if form.username.errors %}
+                            <p class="mt-2 text-sm text-red-600">{{ form.username.errors }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <div class="mb-2 flex items-center justify-between">
+                            <label for="id_password" class="block text-sm font-medium text-slate-700">Password</label>
+                            <a href="{% url 'forgot_password' %}" class="text-sm font-semibold text-[#426b56] transition hover:text-[#183d35]">Forgot password?</a>
+                        </div>
+                        <input
+                            id="id_password"
+                            name="password"
+                            type="password"
+                            autocomplete="current-password"
+                            required
+                            placeholder="Enter your password"
+                            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#527764] focus:ring-4 focus:ring-[#527764]/10"
+                        >
+                        {% if form.password.errors %}
+                            <p class="mt-2 text-sm text-red-600">{{ form.password.errors }}</p>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#183d35] px-5 py-3.5 font-semibold text-white shadow-sm transition hover:bg-[#245345] focus:outline-none focus:ring-4 focus:ring-[#527764]/25">
+                        Sign in
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+                        </svg>
+                    </button>
+                </form>
+
+                <p class="mt-8 text-center text-sm text-slate-500">New to the library? <a class="font-semibold text-[#426b56] transition hover:text-[#183d35]" href="{% url 'signup' %}">Create an account</a></p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,132 @@
+{% load tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f8f5">
+    <title>Create account | My Library</title>
+    {% tailwind_css %}
+</head>
+<body class="min-h-screen bg-[#f8f8f5] font-sans text-slate-900 antialiased">
+    <main class="grid min-h-screen lg:grid-cols-2">
+        <section class="relative hidden overflow-hidden bg-[#183d35] px-12 py-10 text-white lg:flex lg:flex-col lg:justify-between xl:px-20">
+            <div class="absolute -right-32 -top-32 h-96 w-96 rounded-full border border-white/10"></div>
+            <div class="absolute -right-16 -top-16 h-64 w-64 rounded-full border border-white/10"></div>
+
+            <a href="{% url 'home' %}" class="relative inline-flex w-fit items-center gap-3 text-lg font-semibold tracking-tight">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#d8e6d4] text-[#183d35]" aria-hidden="true">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v14m0-14C9.5 4.7 6.7 4 3.5 4v14c3.2 0 6 .7 8.5 3m0-14c2.5-2.3 5.3-3 8.5-3v14c-3.2 0-6 .7-8.5 3"/>
+                    </svg>
+                </span>
+                My Library
+            </a>
+
+            <div class="relative max-w-xl py-16">
+                <p class="mb-5 text-sm font-medium uppercase tracking-[0.2em] text-[#c5d8c2]">Your next chapter starts here</p>
+                <h1 class="text-5xl font-semibold leading-[1.12] tracking-tight xl:text-6xl">Find a little more wonder.</h1>
+                <p class="mt-6 max-w-md text-lg leading-8 text-white/70">
+                    Create your account to keep track of your books and discover your next favorite story.
+                </p>
+                <div class="mt-12 flex items-center gap-4 border-t border-white/15 pt-6">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#d8e6d4]" aria-hidden="true">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.75 14.55 9l5.8.85-4.2 4.1.99 5.78L12 17l-5.14 2.73.98-5.78-4.2-4.1L9.45 9 12 3.75Z"/>
+                        </svg>
+                    </span>
+                    <p class="text-sm text-white/70">A welcoming place for every kind of reader.</p>
+                </div>
+            </div>
+
+            <p class="relative text-sm text-white/50">Your reading journey, all in one place.</p>
+        </section>
+
+        <section class="flex min-h-screen items-center justify-center px-6 py-10 sm:px-10 lg:px-12">
+            <div class="w-full max-w-2xl">
+                <a href="{% url 'home' %}" class="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-[#183d35] lg:hidden">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v14m0-14C9.5 4.7 6.7 4 3.5 4v14c3.2 0 6 .7 8.5 3m0-14c2.5-2.3 5.3-3 8.5-3v14c-3.2 0-6 .7-8.5 3"/>
+                    </svg>
+                    My Library
+                </a>
+
+                <div class="mb-7">
+                    <p class="text-sm font-semibold uppercase tracking-[0.16em] text-[#64806e]">Join the library</p>
+                    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">Create your account</h2>
+                    <p class="mt-3 text-slate-500">A few details and you’ll be ready to find your next read.</p>
+                </div>
+
+                {% if messages %}
+                    <div class="mb-6 space-y-2">
+                        {% for message in messages %}
+                            <p role="alert" class="rounded-xl border px-4 py-3 text-sm {% if message.tags == 'error' %}border-red-200 bg-red-50 text-red-700{% else %}border-[#d7e4d4] bg-[#f0f5ee] text-[#315d42]{% endif %}">
+                                {{ message }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% if form.non_field_errors %}
+                    <div role="alert" class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <form method="post" class="grid gap-x-5 gap-y-4 md:grid-cols-2">
+                    {% csrf_token %}
+                    <div>
+                        <label for="id_firstName" class="mb-2 block text-sm font-medium text-slate-700">First name</label>
+                        <input id="id_firstName" name="firstName" type="text" autocomplete="given-name" required value="{{ form.firstName.value|default:'' }}" placeholder="First name" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#527764] focus:ring-4 focus:ring-[#527764]/10">
+                        {% if form.firstName.errors %}<p class="mt-1.5 text-sm text-red-600">{{ form.firstName.errors }}</p>{% endif %}
+                    </div>
+                    <div>
+                        <label for="id_lastName" class="mb-2 block text-sm font-medium text-slate-700">Last name</label>
+                        <input id="id_lastName" name="lastName" type="text" autocomplete="family-name" required value="{{ form.lastName.value|default:'' }}" placeholder="Last name" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#527764] focus:ring-4 focus:ring-[#527764]/10">
+                        {% if form.lastName.errors %}<p class="mt-1.5 text-sm text-red-600">{{ form.lastName.errors }}</p>{% endif %}
+                    </div>
+                    <div>
+                        <label for="id_username" class="mb-2 block text-sm font-medium text-slate-700">Username</label>
+                        <input id="id_username" name="username" type="text" autocomplete="username" required value="{{ form.username.value|default:'' }}" placeholder="Choose a username" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#527764] focus:ring-4 focus:ring-[#527764]/10">
+                        {% if form.username.errors %}<p class="mt-1.5 text-sm text-red-600">{{ form.username.errors }}</p>{% endif %}
+                    </div>
+                    <div>
+                        <label for="id_phone" class="mb-2 block text-sm font-medium text-slate-700">Phone</label>
+                        <input id="id_phone" name="phone" type="tel" autocomplete="tel" required value="{{ form.phone.value|default:'' }}" placeholder="Phone number" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#527764] focus:ring-4 focus:ring-[#527764]/10">
+                        {% if form.phone.errors %}<p class="mt-1.5 text-sm text-red-600">{{ form.phone.errors }}</p>{% endif %}
+                    </div>
+                    <div>
+                        <label for="id_email" class="mb-2 block text-sm font-medium text-slate-700">Email address</label>
+                        <input id="id_email" name="email" type="email" autocomplete="email" required value="{{ form.email.value|default:'' }}" placeholder="you@example.com" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#527764] focus:ring-4 focus:ring-[#527764]/10">
+                        {% if form.email.errors %}<p class="mt-1.5 text-sm text-red-600">{{ form.email.errors }}</p>{% endif %}
+                    </div>
+                    <div>
+                        <label for="id_email_confirm" class="mb-2 block text-sm font-medium text-slate-700">Confirm email</label>
+                        <input id="id_email_confirm" name="email_confirm" type="email" autocomplete="email" required value="{{ form.email_confirm.value|default:'' }}" placeholder="Re-enter your email" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#527764] focus:ring-4 focus:ring-[#527764]/10">
+                        {% if form.email_confirm.errors %}<p class="mt-1.5 text-sm text-red-600">{{ form.email_confirm.errors }}</p>{% endif %}
+                    </div>
+                    <div>
+                        <label for="id_password" class="mb-2 block text-sm font-medium text-slate-700">Password</label>
+                        <input id="id_password" name="password" type="password" autocomplete="new-password" required placeholder="Create a password" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#527764] focus:ring-4 focus:ring-[#527764]/10">
+                        {% if form.password.errors %}<p class="mt-1.5 text-sm text-red-600">{{ form.password.errors }}</p>{% endif %}
+                    </div>
+                    <div>
+                        <label for="id_password_confirm" class="mb-2 block text-sm font-medium text-slate-700">Confirm password</label>
+                        <input id="id_password_confirm" name="password_confirm" type="password" autocomplete="new-password" required placeholder="Re-enter your password" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#527764] focus:ring-4 focus:ring-[#527764]/10">
+                        {% if form.password_confirm.errors %}<p class="mt-1.5 text-sm text-red-600">{{ form.password_confirm.errors }}</p>{% endif %}
+                    </div>
+
+                    <button type="submit" class="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#183d35] px-5 py-3.5 font-semibold text-white shadow-sm transition hover:bg-[#245345] focus:outline-none focus:ring-4 focus:ring-[#527764]/25 md:col-span-2">
+                        Create account
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+                        </svg>
+                    </button>
+                </form>
+
+                <p class="mt-6 text-center text-sm text-slate-500">Already have an account? <a href="{% url 'login' %}" class="font-semibold text-[#426b56] transition hover:text-[#183d35]">Sign in</a></p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
